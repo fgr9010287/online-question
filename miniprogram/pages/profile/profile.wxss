@@ -1,0 +1,73 @@
+.user-section {
+  padding: 40rpx 32rpx;
+}
+
+.user-info {
+  gap: 24rpx;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: var(--bg-color);
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.user-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.avatar-placeholder {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: var(--bg-color);
+  font-size: 48rpx;
+  color: var(--text-placeholder);
+}
+
+.login-text {
+  font-size: 28rpx;
+  color: var(--primary-color);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.menu-list {
+  padding: 0 32rpx;
+}
+
+.menu-item {
+  padding: 32rpx 0;
+  font-size: 30rpx;
+  color: var(--text-primary);
+}
+
+.menu-arrow {
+  color: var(--text-placeholder);
+  font-size: 32rpx;
+}
+
+.divider {
+  margin: 0;
+}
+
+.admin-badge {
+  display: inline-block;
+  padding: 2rpx 12rpx;
+  background: var(--primary-light);
+  color: var(--primary-color);
+  border-radius: 16rpx;
+  font-size: 20rpx;
+}

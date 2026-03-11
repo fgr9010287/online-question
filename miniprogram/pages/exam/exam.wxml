@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="card">
+    <view class="title-md" style="margin-bottom: 32rpx;">考试设置</view>
+
+    <!-- 分类选择 -->
+    <view class="setting-item flex-between">
+      <text class="setting-label">题目范围</text>
+      <picker mode="selector" range="{{categories}}" range-key="name" value="{{selectedCategoryIndex}}" bindchange="onCategoryChange">
+        <view class="setting-value">
+          {{categories.length > 0 ? categories[selectedCategoryIndex].name : '加载中...'}}
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 题目数量 -->
+    <view class="setting-item flex-between">
+      <text class="setting-label">题目数量</text>
+      <picker mode="selector" range="{{countOptions}}" bindchange="onCountChange">
+        <view class="setting-value">
+          {{questionCount}} 题
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- 考试时长 -->
+    <view class="setting-item flex-between">
+      <text class="setting-label">考试时长</text>
+      <picker mode="selector" range="{{durationOptions}}" bindchange="onDurationChange">
+        <view class="setting-value">
+          {{duration}} 分钟
+          <text class="arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <button class="btn-primary start-btn" bindtap="startExam">开始考试</button>
+</view>

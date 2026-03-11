@@ -1,0 +1,137 @@
+.welcome-section {
+  background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+  color: #fff;
+  padding: 48rpx 32rpx;
+}
+
+.welcome-top {
+  margin-bottom: 16rpx;
+}
+
+.welcome-title {
+  font-size: 28rpx;
+  opacity: 0.9;
+}
+
+.welcome-count {
+  font-size: 80rpx;
+  font-weight: 700;
+  margin: 8rpx 0;
+  line-height: 1.2;
+}
+
+.welcome-unit {
+  font-size: 32rpx;
+  font-weight: 400;
+}
+
+.welcome-tip {
+  font-size: 24rpx;
+  opacity: 0.7;
+}
+
+/* 打卡 */
+.checkin-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.checkin-btn {
+  width: 112rpx;
+  height: 112rpx;
+  border-radius: 50%;
+  border: 4rpx solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.checkin-btn.checked {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+
+.checkin-streak {
+  font-size: 22rpx;
+  opacity: 0.8;
+}
+
+.stats-section {
+  padding: 16rpx 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 24rpx;
+}
+
+.quick-section {
+  margin-bottom: 24rpx;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24rpx;
+}
+
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 24rpx;
+  color: var(--text-regular);
+}
+
+.quick-icon {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.icon-practice { background: linear-gradient(135deg, #4A90D9, #357ABD); }
+.icon-exam { background: linear-gradient(135deg, #E6A23C, #CF8A2E); }
+.icon-wrong { background: linear-gradient(135deg, #F56C6C, #D94F4F); }
+.icon-import { background: linear-gradient(135deg, #67C23A, #529B2E); }
+.icon-fav { background: linear-gradient(135deg, #E6A23C, #CF8A2E); }
+
+.recent-section {
+  margin-bottom: 24rpx;
+}
+
+.exam-item {
+  padding: 24rpx 32rpx;
+}
+
+.exam-score {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.exam-date {
+  font-size: 24rpx;
+}
+
+.exam-detail {
+  font-size: 24rpx;
+  margin-top: 8rpx;
+}

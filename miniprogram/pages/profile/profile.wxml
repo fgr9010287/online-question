@@ -1,0 +1,65 @@
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-section card">
+    <view wx:if="{{userInfo}}" class="user-info flex-row">
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill" />
+      <view class="user-name">{{userInfo.nickName}}</view>
+    </view>
+    <view wx:else class="user-login" bindtap="getUserProfile">
+      <view class="avatar-placeholder flex-center">?</view>
+      <text class="login-text">点击登录</text>
+    </view>
+  </view>
+
+  <!-- 学习统计 -->
+  <view class="card">
+    <view class="title-md" style="margin-bottom: 16rpx;">学习统计</view>
+    <view class="stats-grid">
+      <stats-card title="总答题" value="{{stats.totalAnswered}}" color="var(--primary-color)" />
+      <stats-card title="正确率" value="{{stats.correctRate}}" unit="%" color="var(--success-color)" />
+      <stats-card title="错题数" value="{{stats.wrongCount}}" color="var(--danger-color)" />
+      <stats-card title="考试数" value="{{stats.examCount}}" color="var(--warning-color)" />
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-list card">
+    <view class="menu-item flex-between" bindtap="goToReport">
+      <text>答题报告</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item flex-between" bindtap="goToFavorites">
+      <text>我的收藏</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item flex-between" bindtap="goToWrong">
+      <text>错题中心</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view wx:if="{{isAdmin}}" class="menu-item flex-between" bindtap="goToImport">
+      <text>导入题库</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view wx:if="{{isAdmin}}" class="divider"></view>
+    <view class="menu-item flex-between" bindtap="goToAdmin">
+      <view class="flex-row" style="gap: 12rpx;">
+        <text>{{isAdmin ? '管理后台' : '管理员入口'}}</text>
+        <view wx:if="{{isAdmin}}" class="admin-badge">管理员</view>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item flex-between" bindtap="clearCache">
+      <text>清除缓存</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="divider"></view>
+    <view class="menu-item flex-between" bindtap="showAbout">
+      <text>关于</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>

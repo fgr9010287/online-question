@@ -1,0 +1,70 @@
+<wxs module="helper">
+module.exports = {
+  joinArr: function(arr, sep) {
+    if (!arr || !arr.length) return ''
+    return arr.join(sep || ',')
+  },
+  includes: function(arr, val) {
+    if (!arr || !arr.length) return false
+    for (var i = 0; i < arr.length; i++) {
+      if (arr[i] === val) return true
+    }
+    return false
+  }
+}
+</wxs>
+
+<view class="question-card">
+  <!-- 题目头部 -->
+  <view class="question-header">
+    <view class="question-index">{{index + 1}} / {{total}}</view>
+    <view class="header-right">
+      <view class="favorite-btn {{isFavorite ? 'favorited' : ''}}" bindtap="onToggleFavorite">
+        {{isFavorite ? '★' : '☆'}}
+      </view>
+      <view class="tag tag-{{question.type === 'single' ? 'primary' : question.type === 'multi' ? 'warning' : 'success'}}">
+        {{question.type === 'single' ? '单选' : question.type === 'multi' ? '多选' : '判断'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 题干 -->
+  <view class="question-stem">{{question.stem}}</view>
+
+  <!-- 选项列表 -->
+  <view class="options-list">
+    <option-item
+      wx:for="{{question.options}}"
+      wx:key="label"
+      label="{{item.label}}"
+      content="{{item.content}}"
+      selected="{{question.type === 'multi' ? helper.includes(userAnswer, item.label) : userAnswer === item.label}}"
+      correct="{{showAnswer && (question.type === 'multi' ? helper.includes(question.answer, item.label) : question.answer === item.label)}}"
+      wrong="{{showAnswer && (question.type === 'multi' ? (helper.includes(userAnswer, item.label) && !helper.includes(question.answer, item.label)) : (userAnswer === item.label && userAnswer !== question.answer))}}"
+      showResult="{{showAnswer}}"
+      disabled="{{showAnswer && mode !== 'exam'}}"
+      data-value="{{item.label}}"
+      bind:tap="onSelectOption"
+    />
+  </view>
+
+  <!-- 多选确认按钮 -->
+  <view wx:if="{{question.type === 'multi' && !showAnswer && mode !== 'review'}}" class="confirm-btn-wrap">
+    <button class="btn-primary confirm-btn" bindtap="onConfirmMulti"
+      disabled="{{!userAnswer || userAnswer.length === 0}}">确认提交</button>
+  </view>
+
+  <!-- 答案解析 -->
+  <view wx:if="{{showAnswer}}" class="analysis-section">
+    <view class="analysis-header">
+      <text class="{{question.type !== 'multi' && userAnswer === question.answer ? 'text-success' : 'text-danger'}}">
+        {{question.type === 'multi' ? '' : (userAnswer === question.answer ? '回答正确' : '回答错误')}}
+      </text>
+      <text class="correct-answer">正确答案：{{question.type === 'multi' ? helper.joinArr(question.answer, '、') : question.answer}}</text>
+    </view>
+    <view wx:if="{{question.analysis}}" class="analysis-content">
+      <text class="analysis-label">解析：</text>
+      <text>{{question.analysis}}</text>
+    </view>
+  </view>
+</view>

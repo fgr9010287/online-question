@@ -1,0 +1,6 @@
+<view class="stats-card">
+  <view class="stats-value" style="color: {{color}};">
+    {{value}}<text wx:if="{{unit}}" class="stats-unit">{{unit}}</text>
+  </view>
+  <view class="stats-title">{{title}}</view>
+</view>

@@ -1,0 +1,11 @@
+<view class="tab-bar">
+  <block wx:for="{{list}}" wx:key="pagePath">
+    <view wx:if="{{!item.adminOnly || isAdmin}}"
+      class="tab-bar-item {{selected === item.pagePath ? 'active' : ''}}"
+      data-path="{{item.pagePath}}" bindtap="switchTab">
+      <image class="tab-icon"
+        src="{{selected === item.pagePath ? '/images/' + item.icon + '-active.png' : '/images/' + item.icon + '.png'}}" />
+      <text class="tab-text">{{item.text}}</text>
+    </view>
+  </block>
+</view>

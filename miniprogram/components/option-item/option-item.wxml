@@ -1,0 +1,8 @@
+<view class="option-item {{selected ? 'selected' : ''}} {{showResult && correct ? 'correct' : ''}} {{showResult && wrong ? 'wrong' : ''}} {{disabled ? 'disabled' : ''}}">
+  <view class="option-label {{selected ? 'label-selected' : ''}} {{showResult && correct ? 'label-correct' : ''}} {{showResult && wrong ? 'label-wrong' : ''}}">
+    {{label}}
+  </view>
+  <view class="option-content">{{content}}</view>
+  <view wx:if="{{showResult && correct}}" class="option-icon correct-icon">✓</view>
+  <view wx:if="{{showResult && wrong}}" class="option-icon wrong-icon">✗</view>
+</view>

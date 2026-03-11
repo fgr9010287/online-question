@@ -1,0 +1,100 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="flex-center" style="padding: 200rpx 0;">
+    <text class="text-secondary">加载中...</text>
+  </view>
+
+  <block wx:elif="{{report}}">
+    <!-- 总览卡片 -->
+    <view class="overview-card card">
+      <view class="overview-center">
+        <view class="rate-ring">
+          <view class="rate-number">{{report.correctRate}}</view>
+          <view class="rate-unit">%</view>
+        </view>
+        <view class="rate-label">总正确率</view>
+      </view>
+      <view class="stats-grid">
+        <stats-card title="总答题" value="{{report.totalAnswered}}" color="var(--primary-color)" />
+        <stats-card title="正确数" value="{{report.totalCorrect}}" color="var(--success-color)" />
+        <stats-card title="错题数" value="{{report.wrongCount}}" color="var(--danger-color)" />
+        <stats-card title="考试数" value="{{report.examCount}}" color="var(--warning-color)" />
+      </view>
+    </view>
+
+    <!-- 近7天答题趋势 -->
+    <view class="card">
+      <view class="title-md" style="margin-bottom: 24rpx;">近7天答题趋势</view>
+      <view class="chart-container">
+        <view class="bar-chart">
+          <view class="bar-group" wx:for="{{report.days}}" wx:key="date">
+            <view class="bar-value">{{item.total}}</view>
+            <view class="bar-wrapper">
+              <view class="bar bar-correct" style="height: {{item.correct / maxDayTotal * 200}}rpx;"></view>
+              <view class="bar bar-wrong" style="height: {{(item.total - item.correct) / maxDayTotal * 200}}rpx;"></view>
+            </view>
+            <view class="bar-label">{{item.date}}</view>
+          </view>
+        </view>
+        <view class="chart-legend flex-row" style="gap: 24rpx; justify-content: center; margin-top: 16rpx;">
+          <view class="flex-row" style="gap: 8rpx;">
+            <view class="legend-dot" style="background: var(--success-color);"></view>
+            <text class="legend-text">正确</text>
+          </view>
+          <view class="flex-row" style="gap: 8rpx;">
+            <view class="legend-dot" style="background: var(--danger-color);"></view>
+            <text class="legend-text">错误</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 近7天正确率趋势 -->
+    <view class="card">
+      <view class="title-md" style="margin-bottom: 24rpx;">正确率趋势</view>
+      <view class="rate-trend">
+        <view class="rate-row" wx:for="{{report.days}}" wx:key="date">
+          <view class="rate-date">{{item.date}}</view>
+          <view class="rate-bar-bg">
+            <view class="rate-bar-fill" style="width: {{item.rate}}%;"></view>
+          </view>
+          <view class="rate-text {{item.rate >= 60 ? 'text-success' : item.total > 0 ? 'text-danger' : 'text-secondary'}}">
+            {{item.total > 0 ? item.rate + '%' : '-'}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分类表现 -->
+    <view class="card" wx:if="{{report.categoryStats.length > 0}}">
+      <view class="title-md" style="margin-bottom: 24rpx;">分类表现</view>
+      <view class="category-stats">
+        <view class="cat-row" wx:for="{{report.categoryStats}}" wx:key="name">
+          <view class="cat-header flex-between">
+            <view class="cat-name">{{item.name}}</view>
+            <view class="cat-info text-secondary">
+              {{item.answered}}/{{item.totalQuestions}} 题 | 正确率 {{item.rate}}%
+            </view>
+          </view>
+          <view class="cat-bar-bg">
+            <view class="cat-bar-fill" style="width: {{item.totalQuestions > 0 ? item.answered / item.totalQuestions * 100 : 0}}%;"></view>
+            <view class="cat-bar-correct" style="width: {{item.totalQuestions > 0 ? item.correct / item.totalQuestions * 100 : 0}}%;"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近考试成绩 -->
+    <view wx:if="{{report.recentExams.length > 0}}" class="card">
+      <view class="title-md" style="margin-bottom: 24rpx;">考试记录</view>
+      <view class="exam-list">
+        <view class="exam-row flex-between" wx:for="{{report.recentExams}}" wx:key="_id">
+          <view>
+            <view class="exam-score {{item.score >= 60 ? 'text-success' : 'text-danger'}}">{{item.scoreText}}</view>
+            <view class="exam-detail text-secondary">共 {{item.questionCount}} 题，正确 {{item.correctCount}} 题</view>
+          </view>
+          <view class="exam-date text-secondary">{{item.dateText}}</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>

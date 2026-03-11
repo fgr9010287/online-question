@@ -1,0 +1,62 @@
+.score-card {
+  text-align: center;
+  padding: 48rpx 32rpx;
+}
+
+.score-label {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.score-value {
+  font-size: 120rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 16rpx 0;
+}
+
+.score-unit {
+  font-size: 32rpx;
+  font-weight: 400;
+}
+
+.score-status {
+  font-size: 30rpx;
+  color: var(--text-regular);
+  margin-bottom: 32rpx;
+}
+
+.score-stats {
+  border-top: 1rpx solid var(--border-color);
+  padding-top: 24rpx;
+}
+
+.action-section {
+  margin: 32rpx 0;
+  gap: 24rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 30rpx;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.detail-section {
+  margin-top: 16rpx;
+}
+
+.detail-toggle {
+  text-align: center;
+  font-size: 28rpx;
+  color: var(--primary-color);
+  padding: 24rpx;
+}
+
+.arrow {
+  font-size: 20rpx;
+  margin-left: 8rpx;
+}

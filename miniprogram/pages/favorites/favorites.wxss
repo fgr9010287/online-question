@@ -1,0 +1,68 @@
+.fav-header {
+  font-size: 26rpx;
+  margin-bottom: 16rpx;
+}
+
+.fav-item {
+  padding: 28rpx 32rpx;
+  position: relative;
+}
+
+.fav-star {
+  position: absolute;
+  top: 24rpx;
+  right: 24rpx;
+  font-size: 44rpx;
+  color: #E6A23C;
+  line-height: 1;
+  z-index: 1;
+}
+
+.fav-star:active {
+  opacity: 0.6;
+}
+
+.fav-top {
+  margin-bottom: 16rpx;
+  padding-right: 48rpx;
+}
+
+.fav-stem {
+  font-size: 30rpx;
+  color: var(--text-primary);
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.fav-options {
+  font-size: 26rpx;
+  line-height: 1.8;
+  margin-bottom: 12rpx;
+}
+
+.fav-answer {
+  font-size: 26rpx;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+}
+
+.tag-primary {
+  background: var(--primary-light);
+  color: var(--primary-color);
+}
+
+.tag-warning {
+  background: var(--warning-light);
+  color: var(--warning-color);
+}
+
+.tag-success {
+  background: var(--success-light);
+  color: var(--success-color);
+}

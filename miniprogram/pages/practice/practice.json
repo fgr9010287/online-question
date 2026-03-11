@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "question-card": "../../components/question-card/question-card",
+    "progress-bar": "../../components/progress-bar/progress-bar"
+  },
+  "navigationBarTitleText": "刷题"
+}

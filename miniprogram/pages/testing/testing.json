@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "question-card": "../../components/question-card/question-card"
+  },
+  "navigationBarTitleText": "考试中",
+  "disableScroll": false
+}

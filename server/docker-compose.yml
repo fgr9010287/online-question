@@ -1,0 +1,32 @@
+services:
+  mongo:
+    image: mongo:6.0
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  server:
+    build: .
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+    environment:
+      - PORT=3000
+      - MONGO_URI=mongodb://mongo:27017/quiz
+      - NODE_ENV=production
+      # 生产环境必须通过 .env 文件或环境变量注入以下配置：
+      # - JWT_SECRET=你的随机密钥
+      # - ADMIN_PASSWORD=你的管理员密码
+      # - WX_APPID=你的小程序AppID
+      # - WX_SECRET=你的小程序AppSecret
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+
+volumes:
+  mongo_data:

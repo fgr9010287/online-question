@@ -1,0 +1,28 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="flex-center" style="padding: 120rpx 0;">
+    <text class="text-secondary">加载中...</text>
+  </view>
+
+  <view wx:elif="{{categories.length === 0}}" class="empty-state">
+    <view class="empty-icon">📚</view>
+    <text class="empty-text">暂无题库，请先导入</text>
+    <navigator url="/pages/import/import" class="btn-primary" style="margin-top: 32rpx; display: inline-block;">
+      导入题库
+    </navigator>
+  </view>
+
+  <view wx:else class="category-list">
+    <view class="category-item card"
+      wx:for="{{categories}}" wx:key="_id"
+      data-id="{{item._id}}" data-name="{{item.name}}"
+      bindtap="goToPractice">
+      <view class="flex-between">
+        <view class="category-name">{{item.name}}</view>
+        <view class="category-count text-secondary">{{item.questionCount}} 题</view>
+      </view>
+      <view class="category-progress">
+        <progress-bar percent="{{0}}" text="未开始" />
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,67 @@
+<view class="container">
+  <!-- 打卡 + 今日统计 -->
+  <view class="welcome-section card">
+    <view class="welcome-top flex-between">
+      <view>
+        <view class="welcome-title">今日已练习</view>
+        <view class="welcome-count">{{stats.todayCount}} <text class="welcome-unit">题</text></view>
+      </view>
+      <view class="checkin-area" bindtap="doCheckin">
+        <view class="checkin-btn {{checkedToday ? 'checked' : ''}}">
+          {{checkedToday ? '已打卡' : '打卡'}}
+        </view>
+        <view class="checkin-streak">{{streak > 0 ? '连续' + streak + '天' : '今日未打卡'}}</view>
+      </view>
+    </view>
+    <view class="welcome-tip">{{checkedToday ? '今日已打卡，累计' + totalDays + '天' : '坚持每天刷题，进步看得见'}}</view>
+  </view>
+
+  <!-- 数据统计 -->
+  <view class="stats-section card">
+    <view class="stats-grid">
+      <stats-card title="总答题" value="{{stats.totalAnswered}}" color="var(--primary-color)" />
+      <stats-card title="正确率" value="{{stats.correctRate}}" unit="%" color="var(--success-color)" />
+      <stats-card title="错题数" value="{{stats.wrongCount}}" color="var(--danger-color)" />
+      <stats-card title="考试数" value="{{stats.examCount}}" color="var(--warning-color)" />
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-section">
+    <view class="section-title">快捷入口</view>
+    <view class="quick-grid">
+      <view class="quick-item" bindtap="goToPractice">
+        <view class="quick-icon icon-practice">刷</view>
+        <text>开始刷题</text>
+      </view>
+      <view class="quick-item" bindtap="goToExam">
+        <view class="quick-icon icon-exam">考</view>
+        <text>模拟考试</text>
+      </view>
+      <view class="quick-item" bindtap="goToWrong">
+        <view class="quick-icon icon-wrong">错</view>
+        <text>错题中心</text>
+      </view>
+      <view class="quick-item" bindtap="goToFavorites">
+        <view class="quick-icon icon-fav">收</view>
+        <text>我的收藏</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近考试 -->
+  <view wx:if="{{recentExams.length > 0}}" class="recent-section">
+    <view class="section-title">最近考试</view>
+    <view class="exam-list">
+      <view class="exam-item card" wx:for="{{recentExams}}" wx:key="_id">
+        <view class="flex-between">
+          <view class="exam-score {{item.score >= 60 ? 'text-success' : 'text-danger'}}">{{item.scoreText}}</view>
+          <view class="exam-date text-secondary">{{item.dateText}}</view>
+        </view>
+        <view class="exam-detail text-secondary">
+          共 {{item.questionCount}} 题，正确 {{item.correctCount}} 题
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

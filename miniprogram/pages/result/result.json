@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "question-card": "../../components/question-card/question-card",
+    "stats-card": "../../components/stats-card/stats-card"
+  },
+  "navigationBarTitleText": "考试结果"
+}

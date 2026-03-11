@@ -1,0 +1,6 @@
+<view class="progress-wrap">
+  <view class="progress-bar" style="height: {{height}}rpx;">
+    <view class="progress-inner" style="width: {{percent > 100 ? 100 : percent}}%; background: {{color}};"></view>
+  </view>
+  <text wx:if="{{text}}" class="progress-text">{{text}}</text>
+</view>

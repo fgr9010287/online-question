@@ -1,0 +1,64 @@
+<wxs module="helper">
+module.exports = {
+  joinArr: function(arr, sep) {
+    if (!arr || !arr.length) return ''
+    return arr.join(sep || ',')
+  }
+}
+</wxs>
+
+<view class="container">
+  <!-- 分类筛选 -->
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="filter-list">
+      <view
+        wx:for="{{categories}}" wx:key="_id"
+        class="filter-tag {{selectedCategory === item._id ? 'active' : ''}}"
+        data-id="{{item._id}}"
+        bindtap="onCategoryTap"
+      >{{item.name}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 统计栏 -->
+  <view class="stats-bar flex-between">
+    <text class="text-secondary">共 {{total}} 道错题</text>
+    <view wx:if="{{wrongList.length > 0}}" class="practice-all text-primary" bindtap="practiceAll">
+      全部重做
+    </view>
+  </view>
+
+  <!-- 错题列表 -->
+  <view wx:if="{{wrongList.length > 0}}" class="wrong-list">
+    <view class="wrong-item card" wx:for="{{wrongList}}" wx:key="_id">
+      <view class="wrong-header flex-between">
+        <view class="tag tag-{{item.question.type === 'single' ? 'primary' : item.question.type === 'multi' ? 'warning' : 'success'}}">
+          {{item.question.type === 'single' ? '单选' : item.question.type === 'multi' ? '多选' : '判断'}}
+        </view>
+        <view class="wrong-count text-danger">错 {{item.wrongCount}} 次</view>
+      </view>
+
+      <view class="wrong-stem">{{item.question.stem}}</view>
+
+      <view class="wrong-answer text-secondary">
+        正确答案：{{item.question.type === 'multi' ? helper.joinArr(item.question.answer, '') : item.question.answer}}
+      </view>
+
+      <view class="wrong-actions flex-between">
+        <view class="action-btn-text text-primary" data-index="{{index}}" bindtap="practiceSingle">重做此题</view>
+        <view class="action-btn-text text-success" data-index="{{index}}" bindtap="markMastered">标记掌握</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{!loading}}" class="empty-state">
+    <view class="empty-icon" style="font-size: 120rpx;">🎉</view>
+    <text class="empty-text">暂无错题，继续保持！</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="flex-center" style="padding: 48rpx 0;">
+    <text class="text-secondary">加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,37 @@
+<view class="container">
+  <view wx:if="{{loading && list.length === 0}}" class="flex-center" style="padding: 200rpx 0;">
+    <text class="text-secondary">加载中...</text>
+  </view>
+
+  <view wx:elif="{{list.length === 0}}" class="empty-state">
+    <view class="empty-icon" style="font-size: 120rpx;">☆</view>
+    <text class="empty-text">暂无收藏题目</text>
+    <text class="empty-text" style="margin-top: 8rpx;">刷题时点击星标即可收藏</text>
+  </view>
+
+  <block wx:else>
+    <view class="fav-header text-secondary">共 {{total}} 道收藏题目</view>
+
+    <view class="fav-list">
+      <view class="fav-item card" wx:for="{{list}}" wx:key="_id">
+        <view class="fav-star" data-id="{{item._id}}" data-index="{{index}}" bindtap="removeFavorite">★</view>
+        <view class="fav-top">
+          <view class="tag tag-{{item.type === 'single' ? 'primary' : item.type === 'multi' ? 'warning' : 'success'}}">
+            {{item.type === 'single' ? '单选' : item.type === 'multi' ? '多选' : '判断'}}
+          </view>
+        </view>
+        <view class="fav-stem">{{item.stem}}</view>
+        <view class="fav-options text-secondary">
+          <text wx:for="{{item.options}}" wx:for-item="opt" wx:key="label" wx:for-index="optIdx">
+            {{opt.label}}. {{opt.content}}{{optIdx < item.options.length - 1 ? '　' : ''}}
+          </text>
+        </view>
+        <view class="fav-answer text-secondary">
+          答案：<text class="text-success">{{item.answer}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!hasMore}}" class="text-center text-secondary" style="padding: 32rpx;">没有更多了</view>
+  </block>
+</view>

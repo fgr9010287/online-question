@@ -1,0 +1,61 @@
+<wxs module="fmt">
+module.exports = {
+  formatTime: function(seconds) {
+    var m = Math.floor(seconds / 60)
+    var s = seconds % 60
+    return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s)
+  }
+}
+</wxs>
+
+<view class="container">
+  <!-- 顶部计时栏 -->
+  <view class="timer-bar flex-between">
+    <view class="timer {{remainTime < 300 ? 'timer-warning' : ''}}">
+      {{fmt.formatTime(remainTime)}}
+    </view>
+    <view class="answer-card-btn" bindtap="toggleAnswerCard">
+      答题卡 ({{Object.keys(userAnswers).length}}/{{questions.length}})
+    </view>
+    <view class="submit-btn-top" bindtap="submitExam">交卷</view>
+  </view>
+
+  <!-- 题目 -->
+  <question-card
+    question="{{questions[currentIndex]}}"
+    index="{{currentIndex}}"
+    total="{{questions.length}}"
+    showAnswer="{{false}}"
+    userAnswer="{{userAnswers[questions[currentIndex]._id]}}"
+    mode="exam"
+    bind:select="onSelectAnswer"
+    bind:confirm="onConfirmAnswer"
+  />
+
+  <!-- 底部导航 -->
+  <view class="nav-section flex-between safe-bottom">
+    <button class="nav-btn btn-outline" bindtap="goPrev" disabled="{{currentIndex === 0}}">上一题</button>
+    <view class="nav-index">{{currentIndex + 1}} / {{questions.length}}</view>
+    <button class="nav-btn btn-primary" bindtap="goNext" disabled="{{currentIndex === questions.length - 1}}">下一题</button>
+  </view>
+
+  <!-- 答题卡弹窗 -->
+  <view wx:if="{{showAnswerCard}}" class="answer-card-mask" bindtap="toggleAnswerCard">
+    <view class="answer-card" catchtap="">
+      <view class="card-title">答题卡</view>
+      <view class="card-grid">
+        <view
+          wx:for="{{questions}}" wx:key="_id"
+          class="card-item {{userAnswers[item._id] ? 'answered' : ''}} {{index === currentIndex ? 'current' : ''}}"
+          data-index="{{index}}"
+          bindtap="goToQuestion"
+        >{{index + 1}}</view>
+      </view>
+      <view class="card-legend flex-center">
+        <view class="legend-item"><view class="legend-dot answered"></view>已答</view>
+        <view class="legend-item"><view class="legend-dot"></view>未答</view>
+        <view class="legend-item"><view class="legend-dot current"></view>当前</view>
+      </view>
+    </view>
+  </view>
+</view>

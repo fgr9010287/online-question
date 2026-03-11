@@ -1,0 +1,30 @@
+.tab-bar {
+  display: flex;
+  background: #ffffff;
+  border-top: 1rpx solid #EBEEF5;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab-bar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10rpx 0 6rpx;
+}
+
+.tab-icon {
+  width: 54rpx;
+  height: 54rpx;
+  margin-bottom: 4rpx;
+}
+
+.tab-text {
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.tab-bar-item.active .tab-text {
+  color: #4A90D9;
+}

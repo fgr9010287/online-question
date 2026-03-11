@@ -1,0 +1,35 @@
+<view class="container">
+  <view wx:if="{{questions.length === 0 && !loading}}" class="empty-state">
+    <text class="empty-text">该分类暂无题目</text>
+  </view>
+
+  <view class="question-list">
+    <view class="question-item card" wx:for="{{questions}}" wx:key="_id">
+      <view class="q-header flex-between">
+        <view class="tag tag-{{item.type === 'single' ? 'primary' : item.type === 'multi' ? 'warning' : 'success'}}">
+          {{item.type === 'single' ? '单选' : item.type === 'multi' ? '多选' : '判断'}}
+        </view>
+        <view class="delete-btn text-danger" data-id="{{item._id}}" data-index="{{index}}" bindtap="deleteQuestion">
+          删除
+        </view>
+      </view>
+
+      <view class="q-stem">{{item.stem}}</view>
+
+      <view class="q-options">
+        <view wx:for="{{item.options}}" wx:for-item="opt" wx:key="label" class="q-opt text-secondary">
+          {{opt.label}}. {{opt.content}}
+        </view>
+      </view>
+
+      <view class="q-footer text-secondary">
+        <text>答案：{{item.type === 'multi' ? item.answer.join('') : item.answer}}</text>
+        <text wx:if="{{item.analysis}}" class="q-analysis">| 解析：{{item.analysis}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="flex-center" style="padding: 48rpx 0;">
+    <text class="text-secondary">加载中...</text>
+  </view>
+</view>

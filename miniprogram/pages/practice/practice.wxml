@@ -1,0 +1,39 @@
+<view class="container">
+  <view wx:if="{{loading}}" class="flex-center" style="padding: 200rpx 0;">
+    <text class="text-secondary">加载中...</text>
+  </view>
+
+  <block wx:elif="{{questions.length > 0}}">
+    <!-- 进度条 -->
+    <view class="progress-section">
+      <progress-bar
+        percent="{{(Object.keys(userAnswers).length / total) * 100}}"
+        text="{{Object.keys(userAnswers).length}}/{{total}}"
+      />
+    </view>
+
+    <!-- 题目卡片 -->
+    <question-card
+      question="{{questions[currentIndex]}}"
+      index="{{currentIndex}}"
+      total="{{total}}"
+      showAnswer="{{showAnswer}}"
+      userAnswer="{{userAnswers[questions[currentIndex]._id]}}"
+      isFavorite="{{favoriteMap[questions[currentIndex]._id]}}"
+      mode="practice"
+      bind:select="onSelectAnswer"
+      bind:confirm="onConfirmAnswer"
+      bind:toggleFavorite="onToggleFavorite"
+    />
+
+    <!-- 底部导航 -->
+    <view class="nav-section flex-between safe-bottom">
+      <button class="nav-btn btn-outline" bindtap="goPrev" disabled="{{currentIndex === 0}}">上一题</button>
+      <button class="nav-btn btn-primary" bindtap="goNext" disabled="{{currentIndex === total - 1}}">下一题</button>
+    </view>
+  </block>
+
+  <view wx:else class="empty-state">
+    <text class="empty-text">该分类暂无题目</text>
+  </view>
+</view>

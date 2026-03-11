@@ -1,0 +1,81 @@
+.format-table {
+  overflow-x: auto;
+  margin-bottom: 24rpx;
+}
+
+.format-header, .format-row {
+  white-space: nowrap;
+}
+
+.format-header {
+  background: var(--primary-light);
+  border-radius: var(--radius-sm);
+}
+
+.format-cell {
+  display: inline-block;
+  min-width: 80rpx;
+  padding: 12rpx 16rpx;
+  font-size: 22rpx;
+  text-align: center;
+}
+
+.format-row {
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.format-row .format-cell {
+  color: var(--text-secondary);
+}
+
+.format-tips {
+  padding-top: 16rpx;
+}
+
+.tip-item {
+  font-size: 24rpx;
+  color: var(--text-secondary);
+  line-height: 2;
+  padding-left: 16rpx;
+  position: relative;
+}
+
+.tip-item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  background: var(--text-placeholder);
+  transform: translateY(-50%);
+}
+
+.upload-section {
+  margin: 48rpx 0;
+}
+
+.upload-btn {
+  width: 100%;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 34rpx;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.result-section {
+  text-align: center;
+  padding: 48rpx 32rpx;
+}
+
+.result-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.result-detail {
+  margin-top: 16rpx;
+  font-size: 28rpx;
+}

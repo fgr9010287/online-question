@@ -1,0 +1,42 @@
+<view class="container">
+  <!-- 成绩卡片 -->
+  <view class="score-card card">
+    <view class="score-label">考试成绩</view>
+    <view class="score-value {{score >= 60 ? 'text-success' : 'text-danger'}}">{{score}}<text class="score-unit">分</text></view>
+    <view class="score-status">{{score >= 90 ? '优秀' : score >= 60 ? '及格' : '不及格'}}</view>
+
+    <view class="score-stats flex-between">
+      <stats-card title="正确" value="{{correctCount}}" unit="题" color="var(--success-color)" />
+      <stats-card title="错误" value="{{questionCount - correctCount}}" unit="题" color="var(--danger-color)" />
+      <stats-card title="正确率" value="{{correctRate}}" unit="%" color="var(--primary-color)" />
+      <stats-card title="用时" value="{{durationText}}" color="var(--warning-color)" />
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section flex-between">
+    <button class="action-btn btn-outline" bindtap="goToWrong">查看错题</button>
+    <button class="action-btn btn-primary" bindtap="goBack">再考一次</button>
+  </view>
+
+  <!-- 详细结果 -->
+  <view class="detail-section">
+    <view class="detail-toggle" bindtap="toggleDetail">
+      <text>{{showDetail ? '收起' : '查看'}}答题详情</text>
+      <text class="arrow">{{showDetail ? '▲' : '▼'}}</text>
+    </view>
+
+    <block wx:if="{{showDetail}}">
+      <view wx:for="{{questions}}" wx:key="_id" style="margin-top: 24rpx;">
+        <question-card
+          question="{{item}}"
+          index="{{index}}"
+          total="{{questionCount}}"
+          showAnswer="{{true}}"
+          userAnswer="{{answers[index].userAnswer}}"
+          mode="review"
+        />
+      </view>
+    </block>
+  </view>
+</view>

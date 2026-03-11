@@ -1,0 +1,30 @@
+.category-list {
+  padding-bottom: 24rpx;
+}
+
+.category-item {
+  padding: 32rpx;
+}
+
+.category-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.category-count {
+  font-size: 26rpx;
+}
+
+.category-progress {
+  margin-top: 20rpx;
+}
+
+.empty-state {
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  margin-bottom: 24rpx;
+}

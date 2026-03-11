@@ -1,0 +1,50 @@
+<view class="container">
+  <!-- 非管理员 -->
+  <view wx:if="{{!isAdmin}}" class="auth-section">
+    <view class="auth-card card">
+      <view class="auth-icon">🔒</view>
+      <view class="title-md">管理员验证</view>
+      <view class="auth-tip text-secondary">输入管理员密码以获取管理权限</view>
+      <button class="btn-primary auth-btn" bindtap="becomeAdmin">输入密码</button>
+    </view>
+  </view>
+
+  <!-- 管理员面板 -->
+  <block wx:else>
+    <!-- 数据概览 -->
+    <view class="card">
+      <view class="title-md" style="margin-bottom: 16rpx;">数据概览</view>
+      <view class="stats-grid">
+        <stats-card title="题目总数" value="{{stats.totalQuestions || 0}}" color="var(--primary-color)" />
+        <stats-card title="分类数" value="{{stats.totalCategories || 0}}" color="var(--success-color)" />
+        <stats-card title="答题数" value="{{stats.totalRecords || 0}}" color="var(--warning-color)" />
+        <stats-card title="考试数" value="{{stats.totalExams || 0}}" color="var(--danger-color)" />
+      </view>
+    </view>
+
+    <!-- 快捷操作 -->
+    <view class="card">
+      <view class="title-md" style="margin-bottom: 24rpx;">快捷操作</view>
+      <button class="btn-primary" style="width: 100%;" bindtap="goToImport">导入题库</button>
+    </view>
+
+    <!-- 分类管理 -->
+    <view class="section-title">分类管理</view>
+    <view wx:if="{{categories.length === 0 && !loading}}" class="empty-state">
+      <text class="empty-text">暂无分类</text>
+    </view>
+
+    <view wx:for="{{categories}}" wx:key="_id" class="category-card card">
+      <view class="flex-between" bindtap="goToCategory" data-id="{{item._id}}" data-name="{{item.name}}">
+        <view>
+          <view class="category-name">{{item.name}}</view>
+          <view class="category-info text-secondary">{{item.questionCount || 0}} 道题目</view>
+        </view>
+        <view class="flex-row" style="gap: 24rpx;">
+          <view class="action-link text-primary">管理题目</view>
+          <view class="action-link text-danger" catchtap="deleteCategory" data-id="{{item._id}}" data-name="{{item.name}}">删除</view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view>
